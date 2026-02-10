@@ -81,19 +81,30 @@
 </button>
 </nav>
 
-<!-- Search Popup -->
+<!-- SEARCH POPUP -->
 <div class="search-popup" id="searchPopup">
   <div class="search-box">
-    <input type="text" id="searchInput" placeholder="Search projects..." />
-    <button id="searchNow" type="button">Search</button>
-    <button id="closeSearch" type="button">✖</button>
+    <input
+      type="text"
+      id="searchInput"
+      placeholder="Search: Flats, Row Houses, Plots, Shops"
+      autocomplete="off"
+    />
+    <div class="suggestions" id="suggestions"></div>
   </div>
 </div>
+
+
+
 
 </header>
 
 <!-- ================= HERO ================= -->
 <section class="hero">
+  <span class="bg bg1"></span>
+  <span class="bg bg2"></span>
+  <span class="bg bg3"></span>
+  <span class="bg bg4"></span>
     <div class="hero-overlay">
          <img src="images/logo.png" alt="Urban Logo" class="hero-logo">
        <h1 class="hero-text">
@@ -120,7 +131,7 @@
   <div class="project-cards tab-content active" id="row">
 
     <!-- Card 1 -->
-    <div class="project-card">
+    <div class="project-card" data-type="row">
       <div class="project-img-box">
         <img src="images/project1.png" alt="Gagan Surya">
       </div>
@@ -193,7 +204,7 @@
   <!-- ================= Flats (ADD YOUR NEXT 3 CARDS HERE) ================= -->
   <div class="project-cards tab-content" id="flats">
     <!-- Card 1 -->
-    <div class="project-card">
+    <div class="project-card" data-type="flats">
       <div class="project-img-box">
         <img src="images/Flats/flat1.jpeg" alt=" Vivanta Galaxy ">
       </div>
@@ -257,7 +268,7 @@
   <!-- ================= Plots (ADD YOUR NEXT 3 CARDS HERE) ================= -->
   <div class="project-cards tab-content" id="plots">
       <!--card 1-->
-   <div class="project-card">
+   <div class="project-card" data-type="plots">
       <div class="project-img-box">
         <img src="images/Plots/Plot1.jpg.jpeg" alt="Makhmalabad Shiwar">
       </div>
@@ -330,7 +341,7 @@ Nashik – 422005
   <!-- ================= Shops (ADD YOUR NEXT 3 CARDS HERE) ================= -->
   <div class="project-cards tab-content" id="shops">
      <!--card 1-->
-   <div class="project-card">
+   <div class="project-card" data-type="shops">
       <div class="project-img-box">
         <img src="images/shops/shop1.jpg.jpeg" alt="Prime Commercial Hub">
       </div>
@@ -476,7 +487,6 @@ Nashik – 422003
       <a href="index.html">Home</a>
       <a href="about.html">Abouts</a>
       <a href="#">Projects</a>
-      <a href="#">Achievements</a>
       <a href="contact.html">Contact</a>
     </div>
 
@@ -539,7 +549,6 @@ Nashik – 422003
     <p class="footer-copy">© 2020 Lift Media. All rights reserved.</p>
   </div>
 </footer>
-
 <script src="js/script.js"></script>
 </body>
 </html>

@@ -19,53 +19,78 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ===== Search Popup =====
-  const openSearch = document.getElementById("openSearch");
-  const closeSearch = document.getElementById("closeSearch");
-  const searchPopup = document.getElementById("searchPopup");
-  const searchNow = document.getElementById("searchNow");
-  const searchInput = document.getElementById("searchInput");
+// ===== SEARCH (HEADER, LIVE SUGGESTIONS) =====
+const openSearch = document.getElementById("openSearch");
+const searchPopup = document.getElementById("searchPopup");
+const searchInput = document.getElementById("searchInput");
+const suggestions = document.getElementById("suggestions");
 
-  if (openSearch && searchPopup) {
-    openSearch.addEventListener("click", () => {
-      searchPopup.classList.add("active");
-      if (searchInput) searchInput.focus();
-    });
-  }
+if (openSearch && searchPopup && searchInput && suggestions) {
 
-  if (closeSearch) {
-    closeSearch.addEventListener("click", () => {
-      searchPopup.classList.remove("active");
-      if (searchInput) searchInput.value = "";
-    });
-  }
+  const data = [
+    { text: "Row Houses", id: "row" },
+    { text: "Flats", id: "flats" },
+    { text: "Plots", id: "plots" },
+    { text: "Commercial Shops", id: "shops" }
+  ];
 
-  if (searchPopup) {
-    searchPopup.addEventListener("click", (e) => {
-      if (e.target === searchPopup) {
-        searchPopup.classList.remove("active");
-        if (searchInput) searchInput.value = "";
-      }
-    });
-  }
+  // open search
+  openSearch.addEventListener("click", (e) => {
+    e.stopPropagation();
+    searchPopup.classList.toggle("active");
+    searchInput.focus();
+  });
 
-  if (searchNow) {
-    searchNow.addEventListener("click", () => {
-      const value = searchInput.value.trim();
-      if (value === "") {
-        alert("Please enter something to search!");
-        return;
-      }
-      alert("Searching for: " + value);
-    });
-  }
+  // live suggestions
+  searchInput.addEventListener("input", () => {
+    const value = searchInput.value.toLowerCase().trim();
+    suggestions.innerHTML = "";
 
-  if (searchInput) {
-    searchInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") {
-        searchNow.click();
-      }
+    if (!value) {
+      suggestions.classList.remove("active");
+      return;
+    }
+
+    const matches = data.filter(item =>
+      item.text.toLowerCase().includes(value)
+    );
+
+    matches.forEach(item => {
+      const div = document.createElement("div");
+      div.textContent = item.text;
+     div.onclick = () => {
+  closeSearch();
+
+  // scroll to projects section
+  document.getElementById("projects").scrollIntoView({
+    behavior: "smooth"
+  });
+
+  // activate correct tab
+  setTimeout(() => {
+    openTab(item.id);
+  }, 300);
+};
+
+      suggestions.appendChild(div);
     });
+
+    suggestions.classList.add("active");
+  });
+
+  // close when clicking outside
+  document.addEventListener("click", (e) => {
+    if (!searchPopup.contains(e.target) && e.target !== openSearch) {
+      closeSearch();
+    }
+  });
+
+  function closeSearch() {
+    searchPopup.classList.remove("active");
+    suggestions.classList.remove("active");
+    searchInput.value = "";
   }
+}
 
   // ===== Dropdown =====
   const projectsBtn = document.getElementById("projectsBtn");

@@ -7,7 +7,6 @@
 
   <!-- Main CSS -->
   <link rel="stylesheet" href="css/style.css" />
-
   <!-- Font Awesome (for icons) -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
 </head>
@@ -34,7 +33,7 @@
       <div class="contact-info-box">
         <div class="info-row">
           <i class="fa-solid fa-phone"></i>
-          <span>+1012 3456 789</span>
+          <span>+91 7972849542</span>
         </div>
 
         <div class="info-row">
@@ -45,8 +44,8 @@
         <div class="info-row address">
           <i class="fa-solid fa-location-dot"></i>
           <span>
-            132 Dartmouth Street Boston,<br>
-            Massachusetts 02156 United States
+             Urban Nashik Properties,<br>
+        RH 329,DGP Nagar-2,Kamathwade,Nashik
           </span>
         </div>
       </div>
@@ -57,17 +56,38 @@
 
           <input type="text" placeholder="Enter the name" required>
           <input type="text" placeholder="Enter the phone number" required>
+            <div class="select-box">
+              <label class="select-title">Select Project Type</label>
 
-          <div class="select-box">
-            <p class="select-title">Select ?</p>
-
-            <div class="radio-row">
-              <label><input type="radio" name="type" checked> Row House</label>
-              <label><input type="radio" name="type"> Flats</label>
-              <label><input type="radio" name="type"> Plots</label>
-              <label><input type="radio" name="type"> Shops</label>
+              <select class="select-input" required>
+                <option value="" disabled selected>-- Select --</option>
+                <option>Row House</option>
+                <option>Flats</option>
+                <option>Plots</option>
+                <option>Shops</option>
+              </select>
             </div>
-          </div>
+            <div class="select-box">
+  <label class="select-title">Schedule Visit</label>
+
+  <input type="date" class="select-input" required>
+
+  <select class="select-input" required>
+    <option value="" disabled selected>Select Time</option>
+    <option>09:00 AM</option>
+    <option>10:00 AM</option>
+    <option>11:00 AM</option>
+    <option>12:00 PM</option>
+    <option>01:00 PM</option>
+    <option>02:00 PM</option>
+    <option>03:00 PM</option>
+    <option>04:00 PM</option>
+    <option>05:00 PM</option>
+    <option>06:00 PM</option>
+  </select>
+</div>
+
+
 
           <button class="send-btn" type="submit">Send Message</button>
         </form>

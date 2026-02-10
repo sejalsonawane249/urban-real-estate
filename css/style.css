@@ -159,9 +159,31 @@ html{
 
 /* HERO */
 .hero {
-    height: 100vh;
-    background: url('../images/hero-bg.png') center/cover no-repeat;
+  min-height: 100vh;
+  height: 100svh;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  animation: heroBG 12s infinite ease-in-out;
 }
+
+/* ALWAYS start + end with same image */
+@keyframes heroBG {
+  0% {
+    background-image: url("../images/hero-bg1.png");
+  }
+  33% {
+    background-image: url("../images/hero-bg2.jpg");
+  }
+  66% {
+    background-image: url("../images/hero-bg3.jpg");
+  }
+  100% {
+    background-image: url("../images/hero-bg4.jpeg");
+  }
+}
+
 /* HERO LOGO - EXACT POSITIONING */
 .hero-logo {
     width: 200px;          /* matches design scale */
@@ -170,18 +192,19 @@ html{
 
 /* HERO OVERLAY ALIGNMENT */
 .hero-overlay {
-    height: 100%;
-    background: rgba(0,0,0,0.65);
-    display: flex;
-    flex-direction: column;   /* logo on top, text below */
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    color: white;
-    padding: 0 20px;
+  height: 100%;
+  background: rgba(0,0,0,0.65);  /* opacity here */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  padding: 0 20px;
 }
+
 .hero-logo {
-  width: 190px;
+  width: 200px;
   margin-bottom: 25px;
   margin-top: -150px; /* move logo up */
 }
@@ -268,24 +291,62 @@ html{
     font-size: 32px;
     max-width: 900px;
 }
+/* FORCE SEARCH BUTTON CLICK */
 .search-btn {
-  border: none;
-  background: transparent;
+  width: 40px;
+  height: 40px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.35);   /* dark glass effect */
+  border: 1px solid rgba(255, 255, 255, 0.6);
   cursor: pointer;
-  padding: 6px;
+
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-left: 10px;
+
+  transition: background 0.3s ease, transform 0.2s ease;
 }
+
+.search-btn:hover {
+  background: rgba(0, 0, 0, 0.55);
+  transform: scale(1.05);
+}
+
+
+/* SEARCH POPUP UNDER HEADER */
+.search-popup {
+  position: absolute;          /* important */
+  top: 100%;                   /* just below header */
+  left: 0;
+  width: 100%;
+  display: none;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.search-popup.active {
+  display: flex;
+}
+
+/* SEARCH BOX */
+.search-box {
+  background: #fff;
+  width: 90%;
+  max-width: 420px;
+  padding: 10px;
+  border-radius: 6px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  position:relative;
+}
+
 
 .search-icon {
-  width: 26px;   /* icon size */
-  height: 26px;
+  width: 22px;   /* icon size */
+  height: 22px;
 }
 
 
-/* Popup Background */
+/* Popup Background 
 .search-popup {
   position: fixed;
   top: 0;
@@ -303,7 +364,7 @@ html{
   display: flex;
 }
 
-/* Search Box */
+ Search Box 
 .search-box {
   background: white;
   padding: 18px;
@@ -325,7 +386,41 @@ html{
   border: none;
   cursor: pointer;
   border-radius: 6px;
+}*/
+
+
+/* INPUT */
+.search-box input {
+  width: 100%;
+  padding: 10px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
 }
+
+/* SUGGESTIONS */
+.suggestions {
+  position: absolute;
+  top: 46px;
+  left: 0;
+  width: 100%;
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+  display: none;
+}
+
+.suggestions.active {
+  display: block;
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  .search-popup {
+    top: 60px;
+  }
+}
+
 
 
 /* PROJECTS */
@@ -368,6 +463,11 @@ html{
   border-radius: 22px;
   overflow: hidden;
   margin-bottom: 18px;
+}
+.project-card.highlight {
+  outline: 3px solid #f4c430;
+  box-shadow: 0 0 15px rgba(244, 196, 48, 0.6);
+  transform: scale(1.02);
 }
 
 .project-img-box img {
@@ -615,7 +715,7 @@ html{
 .contact-banner {
   height: 380px;
   width: 100%;
-background: url("../images/contact-bg.jpg") center/cover no-repeat;
+background: url("../images/hero-bg2.jpg") center/cover no-repeat;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -1422,14 +1522,42 @@ contact-banner::before {
   outline: none;
 }
 
-.select-box {
-  margin-top: 10px;
+/* Select + Schedule Visit Inputs */
+.select-input{
+  width: 100%;
+  padding: 12px;
+  margin-top: 8px;
+  border: 1px solid #cfcfcf;
+  border-radius: 4px;
+  font-size: 14px;
+  outline: none;
+  background: #fff;
+  cursor: pointer;
 }
 
-.select-title {
-  font-weight: bold;
-  margin-bottom: 10px;
+.select-input:focus{
+  border-color: #2f8f8d;
 }
+
+.select-title{
+  font-size: 14px;
+  margin-bottom: 6px;
+  color: #555;
+  display: block;
+}
+.time-row{
+  display: flex;
+  gap: 10px;
+}
+
+.time-input{
+  flex: 2;
+}
+
+.ampm-input{
+  flex: 1;
+}
+
 
 .radio-row {
   display: flex;
@@ -1645,4 +1773,10 @@ contact-banner::before {
   .pmv-card{
     width: 100%;
   }
+}
+.details-btn {
+  display: inline-block;
+  text-decoration: none;
+  color: inherit;
+  text-align: center;
 }
